@@ -1,0 +1,106 @@
+﻿<Window x:Class="SuppliMed.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SuppliMed"
+        mc:Ignorable="d"
+        Title="SuppliMed Login" Height="832" Width="1280"
+        Background="#162A2C" WindowStartupLocation="CenterScreen">
+
+    <Grid>
+        <Grid.Background>
+            <ImageBrush ImageSource="background.png" Stretch="UniformToFill" />
+        </Grid.Background>
+
+        <Border Width="534" Height="738" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,60,0"
+                Background="#BD162A2C" CornerRadius="20" BorderThickness="0">
+            <Border.Effect>
+                <DropShadowEffect Color="Black" Opacity="0.25" BlurRadius="4" Direction="270" ShadowDepth="4"/>
+            </Border.Effect>
+
+            <StackPanel Margin="30,40,30,0">
+
+                <TextBlock FontWeight="Bold" FontSize="64" HorizontalAlignment="Center">
+                    <Run Text="Suppli" Foreground="#FFFFFF"/><Run Text="Med" Foreground="#10C94F"/>
+                </TextBlock>
+                <TextBlock Text="WELCOME BACK!" Foreground="#FFFFFF" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,60"/>
+
+                <TextBlock Text="Username" Foreground="#F4EFE6" FontSize="20" FontWeight="Bold" HorizontalAlignment="Left" Margin="0,0,0,10"/>
+                <Border Background="#5E6C58" Height="69" CornerRadius="30" Margin="0,0,0,30" Padding="20,0,20,5">
+                    <Grid>
+                        <TextBox x:Name="txtUsername" Background="Transparent" BorderThickness="0" 
+                                 Foreground="#F4EFE6" FontSize="18" VerticalAlignment="Center" 
+                                 TextAlignment="Left" VerticalContentAlignment="Center" CaretBrush="#F4EFE6"/>
+                        
+                        <TextBlock x:Name="lblUsernamePlaceholder" Text="Enter your username" IsHitTestVisible="False"
+                                   Foreground="#A9AFA7" FontSize="18" VerticalAlignment="Center" TextAlignment="Left" HorizontalAlignment="Left" 
+                                   Visibility="Visible"/>
+                    </Grid>
+                </Border>
+
+                <TextBlock Text="Password" Foreground="#F4EFE6" FontSize="20" FontWeight="Bold" HorizontalAlignment="Left" Margin="0,0,0,10"/>
+                <Border Background="#5E6C58" Height="69" CornerRadius="30" Margin="0,0,0,10" Padding="20,0,20,5">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <PasswordBox x:Name="txtPassword" Grid.Column="0" Background="Transparent" BorderThickness="0" 
+                                     Foreground="#F4EFE6" FontSize="18" VerticalAlignment="Center" 
+                                     HorizontalContentAlignment="Left" VerticalContentAlignment="Center" CaretBrush="#F4EFE6"
+                                     Visibility="Visible"/>
+
+                        <TextBox x:Name="txtPasswordVisible" Grid.Column="0" Background="Transparent" BorderThickness="0" 
+                                 Foreground="#F4EFE6" FontSize="18" VerticalAlignment="Center" 
+                                 HorizontalContentAlignment="Left" VerticalContentAlignment="Center" CaretBrush="#F4EFE6"
+                                 Visibility="Collapsed"/>
+                        
+                        <TextBlock x:Name="lblPasswordPlaceholder" Grid.Column="0" Text="Enter your password" IsHitTestVisible="False"
+                                   Foreground="#A9AFA7" FontSize="18" VerticalAlignment="Center" TextAlignment="Left" HorizontalAlignment="Left" 
+                                   Visibility="Visible"/>
+
+                        <Button x:Name="btnTogglePassword" Grid.Column="1" Background="Transparent" BorderThickness="0" 
+                                Cursor="Hand" Click="TogglePassword_Click" VerticalAlignment="Center">
+                            <Viewbox Width="30" Height="30">
+                                <Path x:Name="EyeIcon" Fill="#F4EFE6" Stretch="Uniform"
+                                      Data="M12 4.5C7.3 4.5 3.3 8.3 2 12c1.3 3.7 5.3 7.5 10 7.5s8.7-3.8 10-7.5c-1.3-3.7-5.3-7.5-10-7.5zM12 17c-2.8 0-5-2.2-5-5s2.2-5 5-5 5 2.2 5 5-2.2 5-5 5z"/>
+                            </Viewbox>
+                        </Button>
+                    </Grid>
+                </Border>
+
+                <Grid Margin="10,0,10,50">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <CheckBox Content="Remember Me" Foreground="#F4EFE6" FontSize="15" FontWeight="Medium" VerticalAlignment="Center">
+                        <CheckBox.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="2"/>
+                            </Style>
+                        </CheckBox.Resources>
+                    </CheckBox>
+                    <TextBlock Grid.Column="1" Text="Forgot Password?" Foreground="#F4EFE6" FontSize="15" FontWeight="SemiBold" 
+                               Cursor="Hand" VerticalAlignment="Center" TextAlignment="Right"/>
+                </Grid>
+
+                <Button x:Name="btnLogin" Content="Login" Height="69" Background="#5E6C58" Foreground="White" 
+                        FontSize="20" FontWeight="Medium" Click="btnLogin_Click" Cursor="Hand"
+                        HorizontalAlignment="Center" Width="467">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="30"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+
+                <TextBlock Text="Can't log-in? Kindly ask your system administrator" 
+                           Foreground="#FFFFFF" FontSize="15" FontWeight="Medium" 
+                           HorizontalAlignment="Center" Margin="0,40,0,0"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
